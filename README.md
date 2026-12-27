@@ -39,9 +39,9 @@ O laboratório foi configurado utilizando máquinas virtuais no VirtualBox, em u
 
 **Procedimento:** foi utilizada a ferramenta Medusa, juntamente com uma lista de possíveis senhas, para simular tentativas automatizadas de autenticação no serviço FTP do ambiente de laboratório.
 
-**Resultados:** [Adicionar resultado observado durante a simulação.]
+**Resultados:** A simulação foi bem-sucedida. A ferramenta Medusa identificou credenciais válidas durante as tentativas automatizadas de autenticação, demonstrando a possibilidade de acesso ao serviço FTP utilizando credenciais vulneráveis.
 
-**Análise:** serviços que permitem tentativas ilimitadas de autenticação podem estar sujeitos a ataques de força bruta, especialmente quando utilizam senhas fracas.
+**Análise:** O teste demonstrou como senhas fracas ou políticas inadequadas de autenticação podem facilitar o comprometimento de serviços de rede.
 
 ### 4.2. Tentativas automatizadas de autenticação no DVWA
 
@@ -49,9 +49,9 @@ O laboratório foi configurado utilizando máquinas virtuais no VirtualBox, em u
 
 **Procedimento:** foram realizadas tentativas automatizadas de autenticação no DVWA, utilizando uma lista de possíveis credenciais e observando as respostas da aplicação.
 
-**Resultados:** [Adicionar resultado observado durante a simulação.]
+**Resultados:** A simulação foi bem-sucedida, permitindo identificar a vulnerabilidade no mecanismo de autenticação da aplicação e realizar acesso utilizando as credenciais identificadas durante o exercício.
 
-**Análise:** aplicações web sem mecanismos adequados de proteção podem ser vulneráveis a tentativas repetidas de autenticação.
+**Análise:** O cenário demonstrou os riscos associados à ausência ou insuficiência de mecanismos de proteção contra tentativas automatizadas de login.
 
 ### 4.3. Password Spraying e enumeração de usuários em SMB
 
@@ -59,9 +59,9 @@ O laboratório foi configurado utilizando máquinas virtuais no VirtualBox, em u
 
 **Procedimento:** foram realizadas simulações de enumeração de usuários e tentativas controladas de autenticação no serviço SMB do ambiente vulnerável.
 
-**Resultados:** [Adicionar resultado observado durante a simulação.]
+**Resultados:** As simulações foram bem-sucedidas, permitindo identificar usuários e realizar autenticação no ambiente vulnerável por meio das técnicas estudadas.
 
-**Análise:** a utilização de senhas fracas ou compartilhadas entre diferentes contas pode aumentar os riscos de comprometimento. A enumeração de usuários também pode fornecer informações úteis para um atacante.
+**Análise:** O exercício demonstrou como a enumeração de usuários e a utilização de senhas vulneráveis podem facilitar ataques contra serviços SMB.
 
 ## 5. Medidas de prevenção e mitigação
 
