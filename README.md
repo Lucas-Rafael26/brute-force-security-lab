@@ -61,9 +61,20 @@ A identificação dessas portas auxiliou na preparação dos cenários de testes
 
 **Procedimento:** foi utilizada a ferramenta Medusa, juntamente com uma lista de possíveis senhas, para simular tentativas automatizadas de autenticação no serviço FTP do ambiente de laboratório.
 
-**Resultados:** A simulação foi bem-sucedida. A ferramenta Medusa identificou credenciais válidas durante as tentativas automatizadas de autenticação, demonstrando a possibilidade de acesso ao serviço FTP utilizando credenciais vulneráveis.
+**Verificação adicional — Acesso anônimo FTP**
 
-**Análise:** O teste demonstrou como senhas fracas ou políticas inadequadas de autenticação podem facilitar o comprometimento de serviços de rede.
+Durante a análise do serviço FTP, foi realizado um teste de autenticação utilizando o usuário `anonymous`.
+
+O servidor aceitou a autenticação e permitiu a execução do comando `ls`, retornando as seguintes respostas:
+
+- `200 PORT command successful`
+- `150 Here comes the directory listing`
+- `226 Directory send OK`
+
+**Resultado:** foi confirmado o acesso anônimo ao serviço FTP e a possibilidade de listar o conteúdo do diretório disponibilizado pelo servidor.
+
+**Análise de segurança:** permitir acesso anônimo pode expor arquivos e informações do servidor a usuários não autenticados. A configuração deve ser avaliada e, quando desnecessária, desabilitada.
+
 
 ### 4.2. Tentativas automatizadas de autenticação no DVWA
 
@@ -79,11 +90,35 @@ A identificação dessas portas auxiliou na preparação dos cenários de testes
 
 **Objetivo:** compreender o funcionamento do password spraying e da enumeração de usuários em serviços SMB.
 
-**Procedimento:** foram realizadas simulações de enumeração de usuários e tentativas controladas de autenticação no serviço SMB do ambiente vulnerável.
+**Enumeração de compartilhamentos SMB**
 
-**Resultados:** As simulações foram bem-sucedidas, permitindo identificar usuários e realizar autenticação no ambiente vulnerável por meio das técnicas estudadas.
+Foi utilizado o SMBClient para identificar os compartilhamentos disponibilizados pelo servidor SMB da máquina Metasploitable 2.
 
-**Análise:** O exercício demonstrou como a enumeração de usuários e a utilização de senhas vulneráveis podem facilitar ataques contra serviços SMB.
+**Comando utilizado:**
+
+```bash
+smbclient -L //IP_DA_METASPLOITABLE -N
+```
+
+**Resultado:** foi possível listar os compartilhamentos SMB sem fornecer credenciais de autenticação.
+
+Entre os compartilhamentos identificados estavam `tmp`, `opt`, `print$` e `IPC$`.
+
+**Análise de segurança:** a possibilidade de enumerar compartilhamentos sem autenticação pode revelar informações sobre a estrutura do servidor e aumentar a superfície de exposição. É importante restringir permissões e limitar o acesso anônimo aos recursos SMB.
+
+**Verificação adicional — Acesso anônimo ao compartilhamento SMB**
+
+Após identificar os compartilhamentos disponíveis, foi realizado um teste de conexão ao compartilhamento `tmp` utilizando o SMBClient.
+
+**Comando utilizado:**
+
+```bash
+smbclient //IP_DA_METASPLOITABLE/tmp -N
+```
+
+**Resultado:** o servidor permitiu estabelecer uma sessão SMB sem o fornecimento de credenciais, apresentando a mensagem `Login successful`.
+
+**Análise de segurança:** o acesso anônimo a compartilhamentos SMB pode permitir que usuários não autenticados acessem recursos disponibilizados pelo servidor. É fundamental configurar corretamente as permissões de compartilhamento e restringir o acesso de convidados.
 
 ## 5. Medidas de prevenção e mitigação
 
