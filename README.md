@@ -1,156 +1,200 @@
-# brute-force-security-lab
-Laboratório prático de cibersegurança: simulação controlada de ataques de força bruta utilizando Kali Linux, Medusa e ambientes vulneráveis.
+# 🔐 Laboratório de Ataques de Força Bruta com Kali Linux e Medusa
 
-# Laboratório de Ataques de Força Bruta com Kali Linux e Medusa
+> Projeto prático desenvolvido durante a Formação em Cibersegurança da DIO, com o objetivo de compreender ataques contra mecanismos de autenticação, identificar serviços expostos e analisar medidas de proteção em um ambiente virtual controlado.
 
-## 1. Sobre o projeto
+## 🎯 1. Sobre o projeto
 
-Este projeto foi desenvolvido como parte de um desafio prático da DIO (Digital Innovation One), com o objetivo de compreender ataques de força bruta, técnicas de autenticação e medidas de prevenção em ambientes controlados.
+Este laboratório foi desenvolvido para estudar, na prática, como ataques de força bruta e técnicas relacionadas podem explorar mecanismos de autenticação vulneráveis.
 
-Foram realizadas simulações utilizando Kali Linux, Medusa e ambientes vulneráveis, explorando diferentes serviços e mecanismos de autenticação.
+As atividades foram realizadas em um ambiente isolado, utilizando Kali Linux como máquina de testes e Metasploitable 2 como máquina-alvo. Também foi utilizada a aplicação DVWA para a prática de autenticação web.
 
-**Objetivo:** compreender o funcionamento dos ataques de força bruta, identificar possíveis vulnerabilidades e estudar estratégias de mitigação.
+O projeto teve como objetivos:
 
-## 2. Ambiente de laboratório
+- Identificar serviços de rede expostos.
+- Compreender o funcionamento de ataques de força bruta.
+- Utilizar a ferramenta Medusa em cenários de autenticação.
+- Praticar Password Spraying e enumeração de usuários.
+- Validar acessos anônimos em serviços FTP e SMB.
+- Identificar riscos e propor medidas de mitigação.
 
-O laboratório foi configurado utilizando máquinas virtuais no VirtualBox, em uma rede isolada, permitindo a realização dos testes sem exposição de sistemas externos.
+## 🖥️ 2. Ambiente utilizado
 
 | Componente | Descrição |
 |---|---|
 | Virtualização | Oracle VirtualBox |
-| Sistema operacional | Kali Linux |
-| Máquina vulnerável | Metasploitable 2 |
-| Aplicação web | DVWA |
-| Ferramenta principal | Medusa |
+| Máquina de testes | Kali Linux |
+| Máquina-alvo | Metasploitable 2 |
+| Aplicação web | DVWA (Damn Vulnerable Web Application) |
+| Ferramenta de ataque | Medusa |
+| Reconhecimento | Nmap |
 | Rede | Host-Only |
 
-## 3. Ferramentas utilizadas
+O modo de rede Host-Only foi utilizado para manter a comunicação entre as máquinas virtuais em uma rede isolada, sem expor os testes a sistemas externos.
 
-- **Kali Linux:** distribuição Linux voltada para testes de segurança e auditoria.
-- **Medusa:** ferramenta utilizada para realizar testes automatizados de autenticação em diferentes serviços.
-- **Metasploitable 2:** ambiente intencionalmente vulnerável para práticas de segurança.
-- **DVWA:** aplicação web vulnerável utilizada para estudar falhas comuns de segurança.
+## 🛠️ 3. Ferramentas utilizadas
 
-## 4. Reconhecimento e identificação de serviços
+- **Kali Linux:** distribuição Linux voltada para testes de segurança.
+- **Nmap:** ferramenta de reconhecimento e identificação de serviços.
+- **Medusa:** ferramenta para testes automatizados de autenticação.
+- **Metasploitable 2:** máquina virtual intencionalmente vulnerável, utilizada em treinamentos.
+- **DVWA:** aplicação web vulnerável para estudos de segurança.
 
-Antes das simulações, foi realizado um reconhecimento da máquina Metasploitable 2 utilizando o Nmap, com o objetivo de identificar portas abertas e serviços disponíveis no ambiente de laboratório.
+## 🔎 4. Reconhecimento e identificação de serviços
 
-**Comando utilizado:**
+Antes dos testes de autenticação, foi realizado o reconhecimento da máquina-alvo utilizando o Nmap.
+
+Comando utilizado:
 
 ```bash
 nmap -sV IP_DA_METASPLOITABLE
 ```
 
-**Resultados identificados:**
+A opção `-sV` permite identificar versões dos serviços disponíveis nas portas abertas.
 
-| Porta | Serviço | Estado |
+### Serviços identificados
+
+| Porta | Serviço | Finalidade |
 |---|---|---|
-| 21/tcp | FTP | Open |
-| 139/tcp | NetBIOS/SMB | Open |
-| 445/tcp | SMB | Open |
+| 21/tcp | FTP | Transferência de arquivos |
+| 139/tcp | NetBIOS/SMB | Compartilhamento de recursos |
+| 445/tcp | SMB | Compartilhamento de arquivos e comunicação |
+
+A identificação desses serviços permitiu direcionar os testes para mecanismos de autenticação e configurações que poderiam representar riscos de segurança.
+
+## 🧪 5. Cenários práticos
+
+### 5.1. Teste de autenticação FTP
+
+O primeiro cenário envolveu o serviço FTP da máquina Metasploitable 2.
+
+Foi realizado um teste de autenticação anônima para verificar se o serviço permitia conexões sem credenciais individuais.
+
+**Resultado observado:**
+
+- A conexão com o serviço FTP foi estabelecida.
+- A autenticação utilizando o usuário `anonymous` foi aceita.
+- Foi possível executar o comando `ls` e receber a listagem do diretório.
+
+A resposta do servidor confirmou que a sessão anônima estava ativa e que a listagem do diretório foi processada.
 
 **Análise:**
 
-O reconhecimento permitiu identificar serviços de rede ativos na máquina vulnerável, fornecendo informações importantes para compreender a superfície de exposição do ambiente.
+A possibilidade de acesso anônimo pode representar um risco quando o serviço disponibiliza informações ou arquivos que deveriam exigir autenticação.
 
-A identificação dessas portas auxiliou na preparação dos cenários de testes envolvendo autenticação FTP e SMB.
+O cenário demonstra a importância de revisar as permissões e desabilitar acessos anônimos quando não forem necessários.
 
-### 4.1. Ataque de força bruta em FTP
+### 5.2. Teste de autenticação web com DVWA
 
-**Objetivo:** compreender como funciona um ataque de força bruta contra um serviço FTP.
+O segundo cenário utilizou a aplicação DVWA, acessada pelo navegador do Kali Linux.
 
-**Procedimento:** foi utilizada a ferramenta Medusa, juntamente com uma lista de possíveis senhas, para simular tentativas automatizadas de autenticação no serviço FTP do ambiente de laboratório.
+O objetivo foi estudar a vulnerabilidade de autenticação web e a utilização de ferramentas automatizadas para testar combinações de credenciais.
 
-**Verificação adicional — Acesso anônimo FTP**
+**Resultado observado:**
 
-Durante a análise do serviço FTP, foi realizado um teste de autenticação utilizando o usuário `anonymous`.
+O exercício de autenticação automatizada foi concluído com sucesso durante a prática orientada, permitindo identificar credenciais válidas e compreender como uma aplicação com proteção insuficiente pode ser exposta a tentativas automatizadas.
 
-O servidor aceitou a autenticação e permitiu a execução do comando `ls`, retornando as seguintes respostas:
+**Análise:**
 
-- `200 PORT command successful`
-- `150 Here comes the directory listing`
-- `226 Directory send OK`
+Formulários de autenticação sem mecanismos adequados de proteção podem ser vulneráveis a tentativas repetidas de login.
 
-**Resultado:** foi confirmado o acesso anônimo ao serviço FTP e a possibilidade de listar o conteúdo do diretório disponibilizado pelo servidor.
+Entre as medidas de proteção estão limitação de tentativas, atrasos progressivos, monitoramento de eventos e autenticação multifator.
 
-**Análise de segurança:** permitir acesso anônimo pode expor arquivos e informações do servidor a usuários não autenticados. A configuração deve ser avaliada e, quando desnecessária, desabilitada.
+### 5.3. Password Spraying e enumeração SMB
 
+O terceiro cenário envolveu o serviço SMB disponibilizado pela máquina Metasploitable 2.
 
-### 4.2. Tentativas automatizadas de autenticação no DVWA
+O exercício abordou a enumeração de usuários e o conceito de Password Spraying.
 
-**Objetivo:** compreender como ataques automatizados podem explorar mecanismos de autenticação em aplicações web.
+**Password Spraying** é uma técnica que consiste em testar uma ou poucas senhas contra diferentes contas, em vez de testar muitas senhas contra um único usuário.
 
-**Procedimento:** foram realizadas tentativas automatizadas de autenticação no DVWA, utilizando uma lista de possíveis credenciais e observando as respostas da aplicação.
+Essa abordagem pode dificultar a identificação de tentativas maliciosas quando os mecanismos de proteção monitoram apenas falhas consecutivas por conta.
 
-**Resultados:** A simulação foi bem-sucedida, permitindo identificar a vulnerabilidade no mecanismo de autenticação da aplicação e realizar acesso utilizando as credenciais identificadas durante o exercício.
+**Validação do serviço SMB:**
 
-**Análise:** O cenário demonstrou os riscos associados à ausência ou insuficiência de mecanismos de proteção contra tentativas automatizadas de login.
-
-### 4.3. Password Spraying e enumeração de usuários em SMB
-
-**Objetivo:** compreender o funcionamento do password spraying e da enumeração de usuários em serviços SMB.
-
-**Enumeração de compartilhamentos SMB**
-
-Foi utilizado o SMBClient para identificar os compartilhamentos disponibilizados pelo servidor SMB da máquina Metasploitable 2.
-
-**Comando utilizado:**
+Foi realizada uma consulta aos compartilhamentos disponíveis:
 
 ```bash
 smbclient -L //IP_DA_METASPLOITABLE -N
 ```
 
-**Resultado:** foi possível listar os compartilhamentos SMB sem fornecer credenciais de autenticação.
+O parâmetro `-N` permite realizar a tentativa sem fornecer senha.
 
-Entre os compartilhamentos identificados estavam `tmp`, `opt`, `print$` e `IPC$`.
+**Resultado observado:**
 
-**Análise de segurança:** a possibilidade de enumerar compartilhamentos sem autenticação pode revelar informações sobre a estrutura do servidor e aumentar a superfície de exposição. É importante restringir permissões e limitar o acesso anônimo aos recursos SMB.
+A consulta retornou compartilhamentos disponíveis no serviço SMB, incluindo:
 
-**Verificação adicional — Acesso anônimo ao compartilhamento SMB**
+- `tmp`
+- `opt`
+- `print$`
+- `IPC$`
 
-Após identificar os compartilhamentos disponíveis, foi realizado um teste de conexão ao compartilhamento `tmp` utilizando o SMBClient.
-
-**Comando utilizado:**
+Em seguida, foi testado o acesso ao compartilhamento `tmp`:
 
 ```bash
 smbclient //IP_DA_METASPLOITABLE/tmp -N
 ```
 
-**Resultado:** o servidor permitiu estabelecer uma sessão SMB sem o fornecimento de credenciais, apresentando a mensagem `Login successful`.
+O servidor retornou a confirmação de login bem-sucedido, demonstrando que foi possível estabelecer uma sessão sem fornecer credenciais.
 
-**Análise de segurança:** o acesso anônimo a compartilhamentos SMB pode permitir que usuários não autenticados acessem recursos disponibilizados pelo servidor. É fundamental configurar corretamente as permissões de compartilhamento e restringir o acesso de convidados.
+**Análise:**
 
-## 5. Medidas de prevenção e mitigação
+A enumeração de compartilhamentos e a possibilidade de acesso anônimo podem revelar informações sobre a estrutura do ambiente e permitir acesso indevido a recursos.
 
-Com base nos cenários estudados, algumas medidas importantes de segurança incluem:
+O resultado reforça a necessidade de restringir permissões, revisar compartilhamentos e exigir autenticação adequada.
 
-- Utilizar senhas fortes e exclusivas.
-- Implementar políticas de bloqueio ou limitação de tentativas de autenticação.
-- Adotar autenticação multifator (MFA), quando disponível.
-- Monitorar logs de autenticação e identificar atividades suspeitas.
-- Desabilitar serviços desnecessários.
-- Restringir o acesso a serviços como FTP e SMB.
-- Aplicar atualizações de segurança regularmente.
-- Implementar políticas de proteção contra password spraying.
+## 📊 6. Resultados e aprendizados
 
-## 6. Aprendizados
+Durante o laboratório, foram observados diferentes aspectos da segurança de autenticação:
 
-A realização deste laboratório permitiu explorar diferentes cenários de autenticação e compreender como ferramentas de auditoria podem ser utilizadas para identificar fragilidades em ambientes computacionais.
+| Cenário | Resultado documentado |
+|---|---|
+| Reconhecimento com Nmap | Serviços FTP e SMB identificados |
+| FTP anônimo | Autenticação aceita e listagem de diretório validada |
+| DVWA | Exercício de autenticação automatizada concluído com sucesso durante a prática |
+| SMB | Enumeração de compartilhamentos e acesso anônimo ao `tmp` validados |
+| Password Spraying | Técnica praticada no cenário SMB |
 
-Os testes demonstraram a importância de políticas adequadas de senhas, monitoramento de acessos e mecanismos de proteção contra tentativas automatizadas de autenticação.
+Um dos principais aprendizados foi compreender que a segurança de um serviço não depende apenas da complexidade das senhas, mas também de suas configurações, permissões, mecanismos de autenticação e monitoramento.
 
-Além da prática com ferramentas como Kali Linux e Medusa, o projeto proporcionou contato com ambientes vulneráveis e metodologias de testes de segurança.
+Também foi possível perceber a importância de validar os resultados obtidos pelas ferramentas, diferenciando uma tentativa de autenticação de um acesso efetivamente confirmado.
 
-## 7. Considerações finais
+## 🛡️ 7. Medidas de mitigação
 
-Este projeto foi desenvolvido exclusivamente para fins educacionais, em ambiente virtual controlado e isolado.
+Com base nos riscos observados, algumas medidas importantes de proteção são:
 
-Todas as simulações foram realizadas em máquinas próprias de laboratório, com o objetivo de aprofundar conhecimentos em segurança da informação e práticas de auditoria.
+- **Senhas fortes:** utilizar senhas longas, únicas e difíceis de adivinhar.
+- **Limitação de tentativas:** implementar bloqueios temporários ou atrasos após falhas consecutivas.
+- **Autenticação multifator (MFA):** adicionar uma segunda etapa de verificação.
+- **Restrição de acesso:** limitar o acesso a serviços FTP e SMB apenas a usuários e redes autorizados.
+- **Desativação de acessos anônimos:** impedir conexões sem autenticação quando não forem necessárias.
+- **Monitoramento:** registrar e analisar tentativas de autenticação malsucedidas.
+- **Atualizações:** manter sistemas e serviços atualizados para reduzir vulnerabilidades conhecidas.
 
----
+## 📚 8. Conhecimentos desenvolvidos
 
-**Projeto desenvolvido por:** Lucas Rafael
+A realização deste laboratório contribuiu para o desenvolvimento de conhecimentos práticos em:
 
-**Plataforma:** DIO - Digital Innovation One
+- Fundamentos de redes e serviços.
+- Linux e utilização do terminal.
+- Reconhecimento de serviços com Nmap.
+- Testes de autenticação com Medusa.
+- Conceitos de força bruta e Password Spraying.
+- Enumeração de serviços SMB.
+- Identificação de configurações inseguras.
+- Análise de riscos e medidas defensivas.
 
-**Área de estudo:** Cibersegurança | Ethical Hacking | Segurança da Informação
+## ⚠️ 9. Aviso de uso responsável
+
+Este projeto foi realizado exclusivamente para fins educacionais, em ambiente virtual isolado e controlado.
+
+As técnicas demonstradas devem ser utilizadas somente em sistemas próprios ou mediante autorização expressa para testes de segurança.
+
+O objetivo é compreender o funcionamento dessas ameaças e desenvolver conhecimentos para identificar, prevenir e mitigar riscos de segurança.
+
+## 👨‍💻 Autor
+
+**Lucas Rafael**
+
+Estudante de Cibersegurança | Formação DIO
+
+[GitHub – Lucas-Rafael26](https://github.com/Lucas-Rafael26)
