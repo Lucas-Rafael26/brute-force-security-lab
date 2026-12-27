@@ -31,7 +31,29 @@ O laboratório foi configurado utilizando máquinas virtuais no VirtualBox, em u
 - **Metasploitable 2:** ambiente intencionalmente vulnerável para práticas de segurança.
 - **DVWA:** aplicação web vulnerável utilizada para estudar falhas comuns de segurança.
 
-## 4. Cenários de testes realizados
+## 4. Reconhecimento e identificação de serviços
+
+Antes das simulações, foi realizado um reconhecimento da máquina Metasploitable 2 utilizando o Nmap, com o objetivo de identificar portas abertas e serviços disponíveis no ambiente de laboratório.
+
+**Comando utilizado:**
+
+```bash
+nmap -sV IP_DA_METASPLOITABLE
+```
+
+**Resultados identificados:**
+
+| Porta | Serviço | Estado |
+|---|---|---|
+| 21/tcp | FTP | Open |
+| 139/tcp | NetBIOS/SMB | Open |
+| 445/tcp | SMB | Open |
+
+**Análise:**
+
+O reconhecimento permitiu identificar serviços de rede ativos na máquina vulnerável, fornecendo informações importantes para compreender a superfície de exposição do ambiente.
+
+A identificação dessas portas auxiliou na preparação dos cenários de testes envolvendo autenticação FTP e SMB.
 
 ### 4.1. Ataque de força bruta em FTP
 
